@@ -2116,7 +2116,7 @@ function createStreamingAssistantMessage() {
   const avatar = document.createElement('div');
   avatar.className = 'msg-avatar bot-av';
   avatar.setAttribute('aria-hidden', 'true');
-  avatar.innerHTML = '<img src="static/duck_avatar.png" alt="GuardRAG" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
+  avatar.innerHTML = '<img src="static/logo.png" alt="GuardRAG" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
 
   const col = document.createElement('div');
   col.className = 'msg-col';
@@ -2345,7 +2345,7 @@ function appendMessage(role, text, blocked = false, isError = false, citations =
   if (role === 'user') {
     avatar.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
   } else {
-    avatar.innerHTML = '<img src="static/duck_avatar.png" alt="GuardRAG" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
+    avatar.innerHTML = '<img src="static/logo.png" alt="GuardRAG" style="width:100%; height:100%; border-radius:inherit; object-fit:contain;" />';
   }
 
   const col = document.createElement('div');

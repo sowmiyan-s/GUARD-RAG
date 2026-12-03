@@ -18,24 +18,24 @@ export const ProductShowcase: React.FC = () => {
   const activeTab = PRODUCT_SCREENSHOTS.find((t) => t.id === activeId) ?? PRODUCT_SCREENSHOTS[0];
 
   return (
-    <section id="showcase" ref={stageRef} className="relative pb-24 pt-6 sm:pt-10">
+    <section id="showcase" ref={stageRef} className="relative pb-24 pt-20 sm:pt-28">
       <div className="mx-auto w-full max-w-[1840px] px-6 sm:px-12 lg:px-16 2xl:px-20">
         {/* Centered Section Header */}
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             Interactive Interface
           </div>
-          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-zinc-950 dark:text-white sm:text-4xl lg:text-5xl">
             A private document workspace built for everyday clarity.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
             Stream answers, inspect verified source citations, protect sensitive information, and
             listen to spoken audio summaries—right in your browser with zero cloud roundtrips.
           </p>
         </div>
 
-        {/* Clean Pill Switcher Centered */}
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
+        {/* Clean Architectural Underline Tab Switcher */}
+        <div className="mx-auto mb-10 flex max-w-3xl flex-wrap items-center justify-center gap-6 border-b border-zinc-200 dark:border-white/[0.08]">
           {PRODUCT_SCREENSHOTS.map((tab) => {
             const isActive = tab.id === activeId;
             return (
@@ -43,37 +43,43 @@ export const ProductShowcase: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveId(tab.id)}
-                className={`relative inline-flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                className={`relative inline-flex items-center gap-2 pb-3.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'text-zinc-950 dark:text-white'
+                    : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="showcaseTabBg"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl border border-white/[0.12] bg-[#141419] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
-                  />
-                )}
                 <span
-                  className={`relative z-10 h-2 w-2 rounded-full ${
-                    isActive ? 'bg-[#00b91e]' : 'bg-zinc-600'
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isActive ? 'bg-[#00b91e]' : 'bg-zinc-300 dark:bg-zinc-700'
                   }`}
                 />
-                <span className="relative z-10">{tab.label}</span>
+                <span>{tab.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="showcaseTabUnderline"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-px h-[2px] bg-[#00b91e]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* 3D Perspective Product Stage */}
-        <div style={{ perspective: 1400 }}>
+        {/* Architectural Product Stage (dark app window framed cleanly in both themes) */}
+        <div className="relative" style={{ perspective: 1400 }}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[70%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00b91e]/[0.08] blur-[140px] dark:bg-[#00b91e]/[0.06]"
+          />
           <motion.div
             style={{ rotateX, scale, opacity }}
-            className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0c0c0f] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.04)]"
+            className="relative overflow-hidden border border-zinc-300 bg-[#060709] shadow-[0_32px_90px_-20px_rgba(0,0,0,0.28)] dark:border-white/[0.12] dark:shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)]"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#00b91e]/45 to-transparent"
             />
 
             <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#111115] px-4 py-2.5">
@@ -113,7 +119,7 @@ export const ProductShowcase: React.FC = () => {
                 <p className="mt-1 text-sm sm:text-base leading-relaxed text-zinc-300">{activeTab.caption}</p>
               </div>
               <div className="hidden shrink-0 items-center gap-2.5 text-sm font-semibold text-zinc-300 sm:flex">
-                <img src="./assets/duck-avatar.png" alt="GuardRAG" className="h-6 w-6 rounded-full" />
+                <img src="./assets/logo.png" alt="GuardRAG" className="h-6 w-6 object-contain" />
                 <span>GuardRAG</span>
               </div>
             </div>
@@ -123,3 +129,5 @@ export const ProductShowcase: React.FC = () => {
     </section>
   );
 };
+
+export default ProductShowcase;

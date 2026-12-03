@@ -1,7 +1,18 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(window.location.search).get('theme');
+          var t = p === 'light' || p === 'dark' ? p : localStorage.getItem('guardrag-theme') || 'dark';
+          document.documentElement.classList.add(t);
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GuardRAG (guard-rag) — AI Safety, LLM Guardrails &amp; Offline Air-Gapped RAG</title>
     <meta
@@ -19,9 +30,9 @@
 
     <!-- Search Result & Browser Favicons -->
     <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./assets/duck-mark.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/logo.png" />
     <link rel="shortcut icon" href="./favicon.png" />
-    <link rel="apple-touch-icon" href="./assets/duck-mark.png" />
+    <link rel="apple-touch-icon" href="./assets/logo.png" />
     <link rel="manifest" href="./site.webmanifest" />
 
     <!-- Open Graph / Social -->
