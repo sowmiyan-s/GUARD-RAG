@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { REPO_META } from '../data/guardragData';
 import type { ThemeMode } from '../App';
@@ -25,24 +25,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDocs,
   onGoHome,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 32, restDelta: 0.001 });
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-        scrolled || isDocs
-          ? 'border-zinc-200 bg-white/95 backdrop-blur-2xl dark:border-white/[0.1] dark:bg-[#060709]/95'
-          : 'border-zinc-200/80 bg-white/80 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#060709]/80'
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.1] bg-black transition-colors duration-300"
     >
       <motion.div
         style={{ scaleX }}
@@ -174,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-zinc-200 bg-white/98 px-6 py-4 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#060709]/98 lg:hidden">
+        <div className="border-t border-white/[0.08] bg-black px-6 py-4 lg:hidden">
           <div className="flex flex-col space-y-2">
             {NAV_LINKS.map((link) => (
               <a

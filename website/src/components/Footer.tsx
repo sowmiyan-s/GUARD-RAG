@@ -15,11 +15,11 @@ export const Footer: React.FC<{
   const wordmarkY = useTransform(scrollYProgress, [0, 1], [48, 0]);
 
   return (
-    <footer className="border-t border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#060709]">
+    <footer className="border-t border-white/[0.08] bg-black text-white">
       {/* Brand CTA Banner */}
       <div
         ref={bannerRef}
-        className="relative overflow-hidden bg-white pt-24 text-zinc-950 sm:pt-32 dark:bg-[#060709] dark:text-white"
+        className="relative overflow-hidden bg-black pt-24 text-white sm:pt-32"
       >
         {/* Subtle emerald ambient spotlight */}
         <div
@@ -28,7 +28,7 @@ export const Footer: React.FC<{
         />
 
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
-          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-zinc-950 dark:text-white sm:text-5xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
             Private AI starts now.
           </h2>
 
@@ -73,17 +73,17 @@ export const Footer: React.FC<{
       </div>
 
       {/* Ultra-Minimalist Single-Row Footer Bar */}
-      <div className="border-t border-zinc-200 dark:border-white/[0.08]">
-        <div className="mx-auto flex w-full max-w-[1840px] flex-col items-center justify-between gap-4 px-6 py-7 text-xs text-zinc-600 dark:text-zinc-400 sm:flex-row sm:px-12">
+      <div className="border-t border-white/[0.08] bg-black">
+        <div className="mx-auto flex w-full max-w-[1840px] flex-col items-center justify-between gap-4 px-6 py-7 text-xs text-zinc-400 sm:flex-row sm:px-12">
           {/* Left Links */}
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#showcase" className="transition-colors hover:text-zinc-950 dark:hover:text-white">
+            <a href="#showcase" className="transition-colors hover:text-white">
               Overview
             </a>
             <button
               type="button"
               onClick={() => onOpenDocs?.('introduction')}
-              className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+              className="transition-colors hover:text-white"
             >
               Documentation
             </button>
@@ -91,7 +91,7 @@ export const Footer: React.FC<{
               href={REPO_META.securityUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-zinc-950 dark:hover:text-white"
+              className="transition-colors hover:text-white"
             >
               Security Policy
             </a>
@@ -104,7 +104,7 @@ export const Footer: React.FC<{
               href={REPO_META.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-800 transition-colors hover:text-[#009918] dark:text-zinc-300 dark:hover:text-[#00b91e]"
+              className="text-zinc-300 transition-colors hover:text-[#00b91e]"
             >
               {REPO_META.author}
             </a>
